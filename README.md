@@ -1,4 +1,4 @@
-# E-Commerce Application — AWS Deployment Record
+# E-Commerce Application — AWS Deployment
 
 ## Project overview
 
@@ -31,16 +31,16 @@ The application was deployed in AWS Region `ap-south-1`. The frontend is hosted 
 ### Module 0 — Workstation and AWS CLI readiness
 Prepared the WSL deployment environment and used AWS CLI, Docker, Git, Node.js and npm. The recorded AWS commands use the Mumbai region (`ap-south-1`).
 
-### Module 1 — Network foundation
+### Module 1 — Networking (VPC, Subnets, Security Groups)
 The deployed backend networking includes an internal ALB in a VPC. The captured ALB details show subnet placement across two Availability Zones and four target groups for the microservices.
 
 ### Module 2 — Cognito authentication integration
 The frontend contains Cognito configuration and the captured application session shows a signed-in user. The available evidence does not include a Cognito console screenshot, so no additional User Pool settings are claimed here.
 
-### Module 3 — React frontend delivery
+### Module 3 — Frontend Infrastructure (S3, CloudFront)
 Built the React application and deployed the build output to the `ecommerce-frontend-0001` S3 bucket. The CloudFront distribution `d2qjqhj17g9cvt.cloudfront.net` served the deployed storefront. The evidence includes the bucket, distribution and live application.
 
-### Module 4 — Product assets and data
+### Module 4 — Data Layer (RDS, DynamoDB)
 Uploaded 20 product images to the S3 product-image path, updated product image URLs to the CloudFront domain and loaded product records into DynamoDB. The console evidence confirms 20 items in `ecommerce-products`; the `ecommerce-cart` table and a cart record are also shown. RDS PostgreSQL is represented in the application configuration, but the supplied evidence does not establish its final state.
 
 ### Module 5 — Backend container deployment
@@ -49,17 +49,14 @@ Built and pushed Docker images for all four services — Product, Cart, User and
 ### Module 6 — API Gateway integration
 The recorded API Gateway `/products` request returned product records. The API endpoint was used as the frontend-facing API path and is integrated with the private backend routing architecture.
 
-### Module 7 — Storefront integration
+### Module 7 — Frontend-Backend Integration
 Updated the frontend API configuration, generated a new production build and synchronized it to S3. The CloudFront-hosted application evidence shows the Products, Shopping Cart and My Orders pages.
 
-### Module 8 — Order event integration
+### Module 8 — Notification (SNS, SQS)
 The `ecommerce-order-events` SNS topic is present in the AWS console evidence. Its SQS subscription is shown as **Confirmed**. An end-to-end email delivery test is not included in the supplied evidence.
 
 ### Module 9 — Custom domain and SSL
 The project retains a custom-domain/SSL module, but no supplied deployment screenshot or command record confirms completion. It is therefore not represented as a completed deployment task.
-
-### Module 10 — Cleanup record
-Cleanup documentation remains available in the deployment folder. No cleanup execution is claimed because the supplied records do not show that the cleanup was run.
 
 ## Application validation
 
