@@ -13,8 +13,4 @@ The AWS CLI activity in the deployment records uses the `ap-south-1` region. Doc
 
 ## Outcome
 
-The workstation was used for the frontend build and S3 upload, product data preparation, Docker image creation, ECR publishing and API validation. The deployment command records are retained in `AWS-Ecommerce-Project-Evidence/`.
-
-## Evidence boundary
-
-This module records the environment used during the deployment. It does not reproduce credential setup instructions or expose local credentials.
+The workstation was used for the frontend build and S3 upload, product data preparation, Docker image creation, ECR publishing and API validation.
