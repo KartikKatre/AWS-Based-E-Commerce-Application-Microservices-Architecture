@@ -1,4 +1,4 @@
-FROM node:18-alpine as build
+FROM node:18-alpine AS build
 
 WORKDIR /app
 
@@ -6,6 +6,9 @@ COPY package*.json ./
 RUN npm install
 
 COPY . .
+ENV DISABLE_ESLINT_PLUGIN=true
+ARG PUBLIC_URL=.
+ENV PUBLIC_URL=${PUBLIC_URL}
 RUN npm run build
 
 FROM nginx:alpine

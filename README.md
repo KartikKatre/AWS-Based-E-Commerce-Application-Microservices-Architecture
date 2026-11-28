@@ -1,100 +1,76 @@
-# Let's Build on AWS series - eCommerce Application
-This repo is a part of my course on Udemy where I have explained the architecture in detail and demonstrated complete deployment process. 
+# E-Commerce Application — AWS Deployment Record
 
-Course Link: https://www.udemy.com/course/build-ecommerce-application-on-aws/?referralCode=361CDE8C3A9653255373
+## Project overview
 
-## My mission
-My mission is simple — to bridge the gap between learning and real-world execution. Every course and project I build is designed with one goal - to make you truly industry-ready, not just conceptually aware. These projects replicate what real Cloud, DevOps, and Solutions Architects do every single day — designing, building, troubleshooting, and scaling production-grade systems on AWS.
+This repository contains a React e-commerce storefront and four backend microservices:
 
-Instead of teaching services in isolation, I focus on connecting the dots — bringing multiple AWS services together the way they are used in real architectures. The result is deeper understanding, stronger problem-solving skills, and the confidence to build and operate cloud-native applications in AWS.
+- **Product Service** — product catalogue
+- **Cart Service** — shopping cart operations
+- **User Service** — user-related operations
+- **Order Service** — order processing
 
-If you're looking to move beyond tutorials and start thinking like an architect, you're in the right place.
+The application was deployed in AWS Region `ap-south-1`. The frontend is hosted in S3 and delivered through CloudFront. The backend services are containerized with Docker, stored in ECR and run through ECS/Fargate. API Gateway and an internal Application Load Balancer provide the API routing path.
 
-**Author**: [Chetan Agrawal](https://in.linkedin.com/in/chetan-agrawal-30107310)
+## AWS components used
 
-**Website**: [www.awswithchetan.com](https://www.awswithchetan.com)
+| Area | AWS services |
+|---|---|
+| Frontend hosting and delivery | S3, CloudFront |
+| API access | API Gateway, VPC Link |
+| Backend routing | Internal Application Load Balancer |
+| Container image storage | ECR |
+| Container execution | ECS, Fargate |
+| Authentication integration | Cognito |
+| Product and cart data | DynamoDB |
+| Relational data configuration | RDS for PostgreSQL |
+| Order event integration | SNS, SQS |
+| Network foundation | VPC, subnets, route tables, gateways and security groups |
 
-## Table of Contents
+## Deployment work — module summary
 
-- [Architecture Overview](#architecture-overview)
-- [Project Structure](#project-structure)
-- [Cost Estimates](#cost-estimates)
-- [Getting Started](#getting-started)
+### Module 0 — Workstation and AWS CLI readiness
+Prepared the WSL deployment environment and used AWS CLI, Docker, Git, Node.js and npm. The recorded AWS commands use the Mumbai region (`ap-south-1`).
 
-## Architecture Overview
+### Module 1 — Network foundation
+The deployed backend networking includes an internal ALB in a VPC. The captured ALB details show subnet placement across two Availability Zones and four target groups for the microservices.
 
-This project demonstrates a complete cloud-native microservices based application where we will have Frontend layer, Backend layer, Database layer, Access Layer and Integration layer.
+### Module 2 — Cognito authentication integration
+The frontend contains Cognito configuration and the captured application session shows a signed-in user. The available evidence does not include a Cognito console screenshot, so no additional User Pool settings are claimed here.
 
-Below is the architecture for this application:
-<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/f4059007-aea1-4a75-9a2f-9178a86cd373" />
+### Module 3 — React frontend delivery
+Built the React application and deployed the build output to the `ecommerce-frontend-0001` S3 bucket. The CloudFront distribution `d2qjqhj17g9cvt.cloudfront.net` served the deployed storefront. The evidence includes the bucket, distribution and live application.
 
-### AWS Services
-- **Frontend**: S3 + CloudFront + Route53
-- **API Layer**: API Gateway (HTTP API) + VPC Link + ALB
-- **Compute**: ECS/Fargate
-- **Authentication**: Cognito User Pools
-- **Databases**: DynamoDB and RDS PostgreSQL
-- **Messaging**: SNS + SQS (+SES)
-- **Networking**: VPC, Subnets, Security Groups, NAT Gateway
-- **Logs and Management**: CloudWatch, Systems Manager
-- **Security**: IAM
+### Module 4 — Product assets and data
+Uploaded 20 product images to the S3 product-image path, updated product image URLs to the CloudFront domain and loaded product records into DynamoDB. The console evidence confirms 20 items in `ecommerce-products`; the `ecommerce-cart` table and a cart record are also shown. RDS PostgreSQL is represented in the application configuration, but the supplied evidence does not establish its final state.
 
-## Project Structure
+### Module 5 — Backend container deployment
+Built and pushed Docker images for all four services — Product, Cart, User and Order — to ECR. The ECS console evidence shows the `ecommerce-cluster` with four services and active task definitions. The Product service capture shows an active service with one running task. The internal ALB has four target groups and path-based routing for the service endpoints.
 
-```
-ecommerce-web-app/
-├── services/                    # Backend microservices
-│   ├── product-service/         # Python FastAPI
-│   ├── cart-service/            # Python FastAPI
-│   ├── user-service/            # Python FastAPI
-│   └── order-service/           # Python FastAPI
-├── frontend/
-│   └── react-app/               # React application
-├── data/                        # Product data + S3 upload scripts
-├── deployment/                  # AWS deployment guides
-│   ├── README.md                # Deployment overview
-│   └── module*.md               # Step-by-step modules
-└── install-prerequisites.sh     # Tool installation script
-```
+### Module 6 — API Gateway integration
+The recorded API Gateway `/products` request returned product records. The API endpoint was used as the frontend-facing API path and is integrated with the private backend routing architecture.
 
-### Microservices
-- **Product Service** - Product catalog management (DynamoDB)
-- **Cart Service** - Shopping cart operations (DynamoDB)  
-- **User Service** - User profile management (RDS PostgreSQL)
-- **Order Service** - Order processing and orchestration (RDS PostgreSQL)
-- **Notification Service** - Asynchronous email notifications (SNS/SQS/SES)
+### Module 7 — Storefront integration
+Updated the frontend API configuration, generated a new production build and synchronized it to S3. The CloudFront-hosted application evidence shows the Products, Shopping Cart and My Orders pages.
 
-### AWS Deployment
+### Module 8 — Order event integration
+The `ecommerce-order-events` SNS topic is present in the AWS console evidence. Its SQS subscription is shown as **Confirmed**. An end-to-end email delivery test is not included in the supplied evidence.
 
-We will deploy this eCommerce application to AWS by going module-by-module as follows:
-- Module 0: Prerequisites
-- Module 1: Networking (VPC, Subnets, Security Groups)
-- Module 2: Authentication (Cognito)
-- Module 3: Frontend Infrastructure (S3, CloudFront)
-- Module 4: Data Layer (RDS, DynamoDB)
-- Module 5: Container Deployment (ECR, ECS/Fargate, ALB)
-- Module 6: API Gateway (HTTP API, VPC Link)
-- Module 7: Frontend-Backend Integration
-- Module 8: Notification (SNS, SQS)
-- Module 9: Custom Domain & SSL (Route53, ACM)
-- Module 10: Cleanup
+### Module 9 — Custom domain and SSL
+The project retains a custom-domain/SSL module, but no supplied deployment screenshot or command record confirms completion. It is therefore not represented as a completed deployment task.
 
-**Time required**: 4-5 hours
+### Module 10 — Cleanup record
+Cleanup documentation remains available in the deployment folder. No cleanup execution is claimed because the supplied records do not show that the cleanup was run.
 
-## Cost Estimates
+## Application validation
 
-- **AWS Deployment** (4-hour session): ~$1-2 (If you have new AWS account and free credits, there will be no cost).
-<img width="470" height="527" alt="cost-breakdown" src="https://github.com/user-attachments/assets/ab09b0a1-c74d-4c7a-be01-ef349e7829d9" />
+The captured storefront demonstrates the product catalogue, cart and order-history views. The command record also contains a successful response from the API Gateway products endpoint.
 
-Note: The EC2 and EC2-other cost that you see above is for a different project I was doing, so you can omit these cost from above estimates.
+## Project folders
 
-**If completed in 4 hours:** ~$1.3-1.8  
+- `frontend/` — React application
+- `services/` — Product, Cart, User and Order FastAPI services
+- `data/` — product data and S3/DynamoDB-related scripts
+- `deployment/` — module-level deployment summaries
+- `local-deployment/` — local deployment assets, where present
 
-> **Note**: Remember to clean up AWS resources after learning to avoid ongoing charges.
-
-## Getting Started
-
-1. Proceed to [AWS Deployment](deployment/README.md)
-2. Clean up resources after learning
-
-Happy Learning!
+The application code, dependencies, data, Dockerfiles and deployment scripts are retained without intentional changes in this documentation revision.

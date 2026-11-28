@@ -1,59 +1,17 @@
-# AWS Configuration
+# Frontend AWS Configuration — Project Notes
 
-⚠️ **IMPORTANT**: You must configure this file before running the application!
+## Configuration role
 
-## Steps:
+The frontend AWS configuration file contains the application-side settings used to integrate the React storefront with AWS services. The project configuration includes Cognito authentication details and the deployed API endpoint settings.
 
-1. Create a Cognito User Pool in AWS (see QUICKSTART.md)
-2. Copy your User Pool ID and Client ID
-3. Replace the placeholder values below
-4. Save this file
+## Deployment context
 
-## Configuration:
+During the recorded deployment, the frontend AWS configuration was reviewed and edited before the production React build was generated and synchronized to the S3 frontend bucket. The deployed application was then accessed through CloudFront.
 
-```javascript
-const awsConfig = {
-  Auth: {
-    Cognito: {
-      userPoolId: 'YOUR_USER_POOL_ID_HERE',      // Replace with your User Pool ID
-      userPoolClientId: 'YOUR_CLIENT_ID_HERE',    // Replace with your Client ID
-      loginWith: {
-        email: true,
-      },
-    }
-  }
-};
-```
+## Configuration handling
 
-## Example:
+The actual configuration file is retained as supplied. This documentation page does not replace its values or provide example credentials. Before publishing the repository, review environment-specific identifiers and ensure that no secret values, access keys or private credentials are committed.
 
-```javascript
-const awsConfig = {
-  Auth: {
-    Cognito: {
-      userPoolId: 'ap-south-1_abc123xyz',
-      userPoolClientId: '1a2b3c4d5e6f7g8h9i0j1k2l3m',
-      loginWith: {
-        email: true,
-      },
-    }
-  }
-};
-```
+## Validation
 
-## Where to find these values:
-
-**User Pool ID:**
-- AWS Console → Cognito → Your User Pool
-- Found at the top of the page
-
-**Client ID:**
-- AWS Console → Cognito → Your User Pool
-- Click "App integration" tab
-- Scroll to "App clients and analytics"
-- Click on your app client
-- Copy the "Client ID"
-
-## Need Help?
-
-See `QUICKSTART.md` for detailed instructions on creating a Cognito User Pool.
+The supplied evidence shows a signed-in storefront session and the deployed Products, Cart and Orders pages. The recorded API Gateway products request returned product data.

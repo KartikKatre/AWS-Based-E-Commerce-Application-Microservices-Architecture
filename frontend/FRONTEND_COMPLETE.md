@@ -1,171 +1,30 @@
-# Frontend Build Complete! ✅
+# Frontend — Deployment and Validation Record
 
-## What's Been Created
+## Application pages
 
-### React Application Structure
-```
-frontend/react-app/
-├── src/
-│   ├── api.js                    # API service layer
-│   ├── App.js                    # Main app with routing
-│   ├── App.css                   # Global styles
-│   └── components/
-│       ├── Navbar.js             # Navigation bar
-│       ├── Navbar.css
-│       ├── Products.js           # Product listing page
-│       ├── Products.css
-│       ├── Cart.js               # Shopping cart page
-│       ├── Cart.css
-│       ├── Orders.js             # Order history page
-│       └── Orders.css
-├── Dockerfile                    # Production build
-├── .env                          # Environment config
-└── README.md                     # Frontend documentation
-```
+The React storefront contains the following user-facing areas:
 
-## Features Implemented
+- **Products:** product catalogue with product images and prices
+- **Shopping Cart:** cart items, quantities and totals
+- **My Orders:** order-history view
+- **Navigation:** links between the main storefront pages
 
-### 1. Product Listing Page
-- Displays all products from API
-- Shows product image, name, description, price, stock
-- "Add to Cart" button for each product
-- Success message on add
-- Responsive grid layout
+## AWS deployment record
 
-### 2. Shopping Cart Page
-- Lists all items in cart
-- Shows quantity and subtotal for each item
-- Remove item functionality
-- Total calculation
-- "Place Order" button
-- Empty cart message
+The frontend was built as a production React application and deployed to the S3 bucket `ecommerce-frontend-0001`. Amazon CloudFront delivered the deployed site through the distribution domain recorded in the project configuration.
 
-### 3. Order History Page
-- Lists all user orders
-- Shows order ID, date, status
-- Displays order items and quantities
-- Shows total amount
-- Empty state for no orders
+The frontend configuration was updated to connect to the deployed API Gateway endpoint and to use the CloudFront-hosted product image assets. The deployment command history records the production build and S3 synchronization.
 
-### 4. Navigation
-- Clean navbar with links
-- Product listing (home)
-- Cart
-- Orders
+## Captured validation
 
-## How to Use
+The supplied screenshots show the CloudFront-hosted application displaying:
 
-### Local Development (Standalone)
-```bash
-cd frontend/react-app
-npm install
-npm start
-# Opens at http://localhost:3000
-```
+- Product catalogue
+- Shopping cart with cart items
+- Order history
 
-### With Docker Compose
-```bash
-cd local-deployment
-docker-compose up --build
-# Frontend: http://localhost:3000
-# API: http://localhost:8080
-```
+The recorded API validation also returned product catalogue data from the API Gateway `/products` endpoint.
 
-## API Integration
+## Scope of this document
 
-- Uses `fetch` API for HTTP requests
-- Mock user ID: `test-user-123` (for local testing)
-- Base URL: `http://localhost:8080/api`
-- All cart/order operations include `X-User-Id` header
-
-## Current Status
-
-✅ All pages functional
-✅ API integration working
-✅ Responsive design
-✅ Error handling
-✅ Loading states
-✅ Success messages
-✅ Docker support
-
-## Testing the Frontend
-
-1. **Start backend services:**
-   ```bash
-   cd local-deployment
-   docker-compose up
-   ```
-
-2. **Start frontend:**
-   ```bash
-   cd frontend/react-app
-   npm start
-   ```
-
-3. **Test flow:**
-   - Visit http://localhost:3000
-   - Browse products
-   - Add items to cart
-   - Go to cart page
-   - Place order
-   - Check orders page
-
-## What's Next
-
-### For Production (AWS Deployment):
-
-1. **Add Cognito Authentication**
-   - Install AWS Amplify
-   - Configure Cognito User Pool
-   - Add login/signup pages
-   - Replace mock user ID with real auth
-
-2. **Build for Production**
-   ```bash
-   npm run build
-   ```
-
-3. **Deploy to S3 + CloudFront**
-   - Upload build/ to S3
-   - Configure CloudFront
-   - Update API URL to API Gateway
-
-4. **Environment Configuration**
-   - Update `.env` with production API URL
-   - Configure CORS on API Gateway
-
-## Minimal Design Philosophy
-
-The UI is intentionally minimal and functional:
-- No external UI libraries (pure CSS)
-- Clean, modern design
-- Focus on functionality over aesthetics
-- Easy to customize and extend
-- Fast loading times
-
-## Screenshots (Conceptual)
-
-**Products Page:**
-- Grid of product cards
-- Blue "Add to Cart" buttons
-- Price and stock info
-
-**Cart Page:**
-- List of cart items
-- Remove buttons
-- Total at bottom
-- Green "Place Order" button
-
-**Orders Page:**
-- Order cards with details
-- Status badges
-- Item lists
-- Total amounts
-
-## Notes
-
-- Mock authentication for local development
-- Product images use placeholders
-- No form validation (minimal implementation)
-- Ready for Cognito integration
-- Production-ready Docker build included
+This page describes the frontend as captured during the AWS deployment. It is not a local setup guide and does not make claims about functionality that is not represented in the supplied application or evidence.
